@@ -68,6 +68,7 @@
 (function(){
   var IMG = 'img/sim-graveline-';
   var GAMES = [
+    {"title": "SHOTBITS", "year": "Currently in development", "platforms": "GBA", "engine": "Homemade", "role": "Solo Developer", "company": "Grave Games", "img": "shotbits.png", "fit": "contain", "bg": "#080010", "hover": "img/shotbits_gameplay.gif", "hoverBg": "#100010", "link": "https://simgraveline.itch.io/shotbits-gba"},
     {"title": "DICEBITS", "year": "2026", "platforms": "GBA, GB, GBC, GEN, NES, PICO-8, HTML", "engine": "GameMaker, Homemade", "role": "Solo Developer", "company": "Grave Games", "aka": "Dice Royal", "img": "dicebits.png", "hover": "img/dicebits_gameplay_montage.gif", "link": "dicebits.html"},
     {"title": "Mighty Cuphead Adventure", "year": "TBA", "platforms": "Steam, PS5, Xbox Series, SMS", "engine": "Unity, Tiled", "role": "Level Designer, Game Designer", "company": "Studio MDHR", "img": "cuphead.jpg", "link": "https://mightycuphead.com/"},
     {"title": "Teenage Mutant Ninja Turtles: Shredder's Revenge", "year": "2022", "platforms": "Steam, PS4, Xbox One, Switch, Mobile", "engine": "In-House Engine", "role": "Level Designer, Game Designer", "company": "Tribute Games", "img": "tmnt.jpg", "link": "https://store.steampowered.com/app/1361510/Teenage_Mutant_Ninja_Turtles_Shredders_Revenge/"},
@@ -103,7 +104,7 @@
     if (!grid) return;
     grid.innerHTML = list.map(function(g){
       var art = g.img
-        ? '<div class="g-art' + (g.fit ? ' g-' + g.fit : '') + '" style="background-image:url(\'' + IMG + g.img + '\')"' + (g.hover ? ' data-hover="' + g.hover + '"' : '') + '></div>'
+        ? '<div class="g-art' + (g.fit ? ' g-' + g.fit : '') + '" style="background-image:url(\'' + IMG + g.img + '\')' + (g.bg ? ';background-color:' + g.bg : '') + '"' + (g.hover ? ' data-hover="' + g.hover + '"' : '') + (g.hoverBg ? ' data-hover-bg="' + g.hoverBg + '"' : '') + '></div>'
         : '<div class="g-art g-placeholder' + (g.fit === 'portrait' ? ' g-portrait' : '') + '"><span>Cover unavailable</span></div>';
       var tag = g.link ? 'a' : 'article';
       var external = g.link && /^https?:/.test(g.link);
@@ -124,10 +125,10 @@
 
   // Hover: swap the cover for an animated GIF
   document.querySelectorAll('.g-art[data-hover]').forEach(function(art){
-    var still = art.style.backgroundImage;
+    var still = art.style.backgroundImage, stillBg = art.style.backgroundColor;
     var card = art.closest('.game-card') || art;
-    card.addEventListener('mouseenter', function(){ art.style.backgroundImage = 'url(\'' + art.dataset.hover + '\')'; art.style.backgroundSize = '100% auto'; art.style.backgroundRepeat = 'no-repeat'; art.style.backgroundColor = '#002060'; });
-    card.addEventListener('mouseleave', function(){ art.style.backgroundImage = still; art.style.backgroundSize = ''; art.style.backgroundRepeat = ''; art.style.backgroundColor = ''; });
+    card.addEventListener('mouseenter', function(){ art.style.backgroundImage = 'url(\'' + art.dataset.hover + '\')'; art.style.backgroundSize = '100% auto'; art.style.backgroundRepeat = 'no-repeat'; art.style.backgroundColor = art.dataset.hoverBg || '#002060'; });
+    card.addEventListener('mouseleave', function(){ art.style.backgroundImage = still; art.style.backgroundSize = ''; art.style.backgroundRepeat = ''; art.style.backgroundColor = stillBg; });
   });
 
   /* ---------- Cancelled Games ---------- */
@@ -337,7 +338,7 @@
 /* Items listed (in order) are the ones shown before "Show more". Source: the "default" column of the Excel. */
 (function(){
   var DEFAULTS = {
-    publishedGrid: ['DICEBITS', 'Mighty Cuphead Adventure', "Teenage Mutant Ninja Turtles: Shredder's Revenge", 'Panzer Paladin', 'AFTERGRINDER', "Assassin's Creed: Brotherhood", 'Hannah Montana', 'Rayman 2: the Great Escape'],
+    publishedGrid: ['SHOTBITS', 'DICEBITS', 'Mighty Cuphead Adventure', "Teenage Mutant Ninja Turtles: Shredder's Revenge", 'Panzer Paladin', 'AFTERGRINDER', "Assassin's Creed: Brotherhood", 'Hannah Montana'],
     cancelledGrid: ['G.I. Joe: Snake Eyes', 'Legacy of Kain "sequel"', 'Rainbow Six Patriots', 'James Noir 2'],
     gbaGrid: ['Cartoon Network Collection: Volume 1', 'Dragon Ball GT: Volume 1', 'Nicktoons Collection: Volume 1', 'Sonic X: A Super Sonic Hero', 'SpongeBob SquarePants: Volume 1', 'Teenage Mutant Ninja Turtles: Things Change'],
     studiosGrid: ['Grave Games', 'Atomic Arcade (Hasbro / Wizards of the Coast)', 'Tribute Games', 'Ubisoft Montreal'],
